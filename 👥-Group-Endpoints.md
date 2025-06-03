@@ -33,7 +33,7 @@ Creates a new user group with a title and optional description.
 }
 ```
 
-### Get Group Data
+### 👥 Get Group Data
 
 **Endpoint:**  
 `GET /api/getGroupData`
@@ -90,7 +90,7 @@ Error
 }
 ```
 
-### Add Event
+### 📅 Add Event
 
 **Endpoint:**  
 `POST /api/addEvent`
