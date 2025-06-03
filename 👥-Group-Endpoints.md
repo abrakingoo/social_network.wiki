@@ -88,3 +88,53 @@ Error
 {
   "error": "Descriptive error message"
 }
+
+
+### Add Event
+
+**Endpoint:**  
+`POST /api/addEvent`
+
+**Content-Type:**  
+`application/json`
+
+**Authentication:**  
+Requires login (`session_id` cookie) and CSRF protection (`X-CSRF-Token` header)
+
+**Description:**  
+Creates a new event and associates it with a specified group.
+
+**Request Body (JSON):**
+
+| Parameter    | Type      | Required | Description                     |
+|--------------|-----------|----------|---------------------------------|
+| title        | string    | Yes      | Title of the event              |
+| description  | string    | Yes      | Description of the event        |
+| event_time   | time.Time | Yes      | Time when the event will occur  |
+| group_title  | string    | Yes      | Title of the group to associate |
+
+**Example Request:**
+
+```json
+{
+  "title": "Weekly Meeting",
+  "description": "Discuss project progress and blockers.",
+  "event_time": "2025-06-10T15:00:00Z",
+  "group_title": "Developers Hub"
+}
+
+Response
+
+Success
+
+{
+  "message": "event added successfully"
+}
+
+Error
+
+{
+  "error": "Descriptive error message"
+}
+
+
