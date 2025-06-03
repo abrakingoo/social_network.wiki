@@ -88,7 +88,7 @@ Error
 {
   "error": "Descriptive error message"
 }
-
+```
 
 ### Add Event
 
