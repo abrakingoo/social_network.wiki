@@ -112,6 +112,7 @@ Creates a new event and associates it with a specified group.
 | description  | string    | Yes      | Description of the event        |
 | event_time   | time.Time | Yes      | Time when the event will occur  |
 | group_title  | string    | Yes      | Title of the group to associate |
+| location     | string    | Yes      | Place where event will occur    |
 
 **Example Request:**
 
