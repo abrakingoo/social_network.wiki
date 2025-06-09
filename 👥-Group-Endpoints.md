@@ -191,6 +191,50 @@ Error:
   "error": "Descriptive error message"
 }
 ```
+---
+### 🗑️ Delete Group
+
+**Endpoint:**  
+`DELETE /api/deleteGroup`
+
+**Authentication:**  
+Requires login (`session_id` cookie) and CSRF protection (`X-CSRF-Token` header)
+
+**Description:**  
+Deletes an existing group by its title. Only authorized users (e.g., group creators or admins) can delete the group.
+
+---
+
+**Request Body (JSON)**
+
+| Parameter   | Type   | Required | Description        |
+|-------------|--------|----------|--------------------|
+| `title`     | string | Yes      | Title of the group |
+
+```json
+{
+  "title": "Book Lovers Club"
+}
+```
+
+Response
+
+Success:
+
+```json
+{
+  "message": "Group deleted successfully"
+}
+```
+
+Error:
+
+```json
+{
+  "error": "Descriptive error message"
+}
+```
+----
 
 
 
