@@ -1,4 +1,3 @@
----
 ### 👁️ Get Profile
 
 **Endpoint:**  
