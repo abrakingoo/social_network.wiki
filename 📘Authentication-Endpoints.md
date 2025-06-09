@@ -1,5 +1,3 @@
-## Authentication Endpoints
-
 ### 🔐 Register
 
 **Endpoint:**  
