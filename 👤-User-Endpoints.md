@@ -57,3 +57,64 @@ Returns a list of user profiles with personal information, post activity, and so
 ```
 
 ---
+
+### 🛠️ Update User Profile
+
+**Endpoint:**  
+`PATCH /api/updateUser`
+
+**Content-Type:**  
+`application/json`
+
+**Authentication:**  
+Requires login (`session_id` cookie) and CSRF protection (`X-CSRF-Token` header)
+
+**Description:**  
+Updates the profile details of the currently logged-in user. All fields are optional; only the fields provided in the request will be updated.
+
+---
+
+**Request Body (JSON):**
+
+| Parameter      | Type      | Required | Description                          |
+|----------------|-----------|----------|--------------------------------------|
+| first_name     | string    | Optional | First name of the user               |
+| last_name      | string    | Optional | Last name of the user                |
+| email          | string    | Optional | New email address                    |
+| date_of_birth  | datetime  | Optional | Date of birth in RFC3339 format      |
+| nickname       | string    | Optional | Public nickname                      |
+| about_me       | string    | Optional | Bio or description about the user    |
+| is_public      | boolean   | Optional | Whether the profile is public        |
+
+**Example Request:**
+
+```json
+{
+  "first_name": "jay",
+  "last_name": "jay",
+  "email": "jay@gmail.com",
+  "date_of_birth": "2002-01-01T00:00:00Z",
+  "nickname": "jay jay",
+  "about_me": "jay jay",
+  "is_public": false
+}
+```
+
+Response
+
+Success:
+
+```json
+{
+  "message": "User updated successfully"
+}
+```
+
+
+Error:
+```json
+{
+  "error": "Descriptive error message"
+}
+```
+
