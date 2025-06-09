@@ -72,8 +72,6 @@ Requires login (`session_id` cookie) and CSRF protection (`X-CSRF-Token` header)
 **Description:**  
 Updates the profile details of the currently logged-in user. All fields are optional; only the fields provided in the request will be updated.
 
----
-
 **Request Body (JSON):**
 
 | Parameter      | Type      | Required | Description                          |
