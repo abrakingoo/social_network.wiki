@@ -1,3 +1,4 @@
+---
 ### 👁️ Get Profile
 
 **Endpoint:**  
@@ -115,4 +116,5 @@ Error:
   "error": "Descriptive error message"
 }
 ```
+---
 
