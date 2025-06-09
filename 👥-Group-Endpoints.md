@@ -32,6 +32,7 @@ Creates a new user group with a title and optional description.
   "error": "Descriptive error message"
 }
 ```
+---
 
 ### 👥 Get Group Data
 
@@ -82,13 +83,16 @@ Returns the group data in JSON format.
     }
   ]
 }
+```
 
 Error
 
+```json
 {
   "error": "Descriptive error message"
 }
 ```
+---
 
 ### 📅 Add Event
 
@@ -123,19 +127,70 @@ Creates a new event and associates it with a specified group.
   "event_time": "2025-06-10T15:00:00Z",
   "group_title": "Developers Hub"
 }
+```
 
 Response
 
 Success
 
+```json
 {
   "message": "event added successfully"
 }
+```
 
 Error
 
+```json
 {
   "error": "Descriptive error message"
 }
+```
+---
+### 👥 Get All Groups
+
+**Endpoint:**  
+`GET /api/groups`
+
+**Authentication:**  
+Requires login (`session_id` cookie)
+
+**Description:**  
+Fetches a list of all available user groups with basic metadata, including whether the logged-in user has joined the group and their role in it.
+
+**Response**
+
+**Success:**  
+Returns an array of group objects.
+
+```json
+[
+  {
+    "id": "string",
+    "title": "string",
+    "about": "string",
+    "creator": {
+      "id": "string",
+      "first_name": "string",
+      "last_name": "string",
+      "nickname": "string",
+      "avatar": "string"
+    },
+    "created_at": "2023-01-01T00:00:00Z",
+    "members_count": 42,
+    "is_joined": true,
+    "user_role": "admin"
+  }
+]
+```
+
+Error:
+
+```json
+{
+  "error": "Descriptive error message"
+}
+```
+
 
 
