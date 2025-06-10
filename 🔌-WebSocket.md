@@ -1,5 +1,3 @@
-### 🔌 WebSocket Connection
-
 **Endpoint:**  
 `GET /api/ws`
 
@@ -26,3 +24,5 @@ If the upgrade fails (e.g., missing headers, unauthorized):
 {
   "error": "failed to upgrade connection"
 }
+```
+---
