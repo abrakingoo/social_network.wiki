@@ -18,7 +18,7 @@ After running the command and the images have been sucessfully built , wait for 
 
 For the **`caddy-server`** , the caddy binary must be built with **`xcaddy`** and **`rate-limiter`** module as show in the below **`Dockerfile`** configuration snapshot.
 
-![](/home/aaron/Desktop/social_network.wiki/caddyfile-docker.png)
+![](./caddyfile-docker.png)
 
 
 
