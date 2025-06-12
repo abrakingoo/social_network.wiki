@@ -24,7 +24,7 @@ For the **`caddy-server`** , the caddy binary must be built with **`xcaddy`** an
 
 This is the snapshot of the entire caddy-server configuation file.
 
-![](/home/aaron/Desktop/social_network.wiki/caddyfile.png)
+![](./caddyfile.png)
 
 **`80`** is the default port used by the web
 
@@ -46,7 +46,7 @@ This is the snapshot of the entire caddy-server configuation file.
 
 ### Rate-Limiter
 
-![](/home/aaron/Desktop/social_network.wiki/rate-limiter.png)
+![](./rate-limiter.png)
 
 **`rate-limit`** is a keyword for ratelimiting requests sent to the endpoint **`/api/login`** 
 
@@ -58,7 +58,7 @@ For every ip trying to access the server in a window of **`5 minutes`** can only
 
 ### **Docker-Compose**
 
-![](/home/aaron/Desktop/social_network.wiki/docker-compose.png)
+![](./docker-compose.png)
 
 
 
