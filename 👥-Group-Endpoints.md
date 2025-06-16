@@ -236,5 +236,61 @@ Error:
 ```
 ----
 
+### 📅 RSVP to Event
+
+**Endpoint:**  
+`POST /api/rsvp`
+
+**CORS Support:**  
+Also accepts `OPTIONS` request for CORS preflight.
+
+**Authentication:**  
+Requires login (session_id cookie) and CSRF protection (X-CSRF-Token header)
+
+**Content-Type:**  
+`application/json`
+
+---
+
+**Description:**  
+Submits an RSVP (attendance status) for an event.
+
+---
+
+**Request Body:**
+
+```json
+{
+  "eventId": "string",   // ID of the event to RSVP to
+  "status": "string"     // RSVP status (e.g., "going", "not_going")
+}
+````
+
+---
+
+**Response:**
+
+ Success:
+
+```json
+{
+  "message": "RSVP recorded successfully"
+}
+```
+
+ Error:
+
+```json
+{
+  "error": "Descriptive error message"
+}
+```
+
+---
+
+**Note:**
+The `status` field should be one of the accepted RSVP states as defined by the backend i.e `going, not_going`.
+
+
 
 
