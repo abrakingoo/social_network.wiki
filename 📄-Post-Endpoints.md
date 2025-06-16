@@ -94,5 +94,54 @@ Retrieves a list of posts, including their content, media, comment threads, and 
   "error": "Descriptive error message"
 }
 ```
+---
+
+### 💬 Add Comment
+
+**Endpoint:**  
+`POST /api/addComment`
+
+**CORS Support:**  
+Also accepts `OPTIONS` request for CORS preflight.
+
+**Authentication:**  
+Requires login (session_id cookie) and CSRF protection (X-CSRF-Token header)
+
+**Content-Type:**  
+`application/json`
 
 ---
+
+**Description:**  
+Adds a new comment to a post or as a reply to another comment.
+
+---
+
+**Request Body:**
+
+```json
+{
+  "post_id": "string",       // ID of the post being commented on
+  "content": "string",       // Text content of the comment
+  "comment_id": "string"     // Optional: ID of the comment being replied to (for nested comments)
+}
+````
+
+---
+
+**Response:**
+
+Success:
+
+```json
+{
+  "message": "Comment added successfully"
+}
+```
+ Error:
+
+```json
+{
+  "error": "Descriptive error message"
+}
+```
