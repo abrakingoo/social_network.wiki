@@ -117,3 +117,55 @@ Error:
 ```
 ---
 
+### 👥 Get All Users
+
+**Endpoint:**  
+`GET /api/users`
+
+**CORS Support:**  
+Also accepts `OPTIONS` request for CORS preflight.
+
+**Authentication:**  
+Requires login (session_id cookie)
+
+---
+
+**Description:**  
+Retrieves a list of registered users with their profile information.
+
+---
+
+**Response:**
+
+Success (200 OK):  
+Returns an array of user objects:
+
+```json
+[
+  {
+    "id": "string",
+    "email": "string",
+    "password": "string",
+    "confirmed_password": "string",
+    "first_name": "string",
+    "last_name": "string",
+    "date_of_birth": "2023-01-01T00:00:00Z",
+    "avatar": "string",
+    "nickname": "string",
+    "about_me": "string",
+    "is_public": true,
+    "created_at": "2023-01-01T00:00:00Z"
+  }
+]
+```
+
+**No Content (204):**
+If no users are found:
+
+```css
+HTTP 204 No Content
+```
+
+
+
+
