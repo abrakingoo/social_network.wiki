@@ -182,12 +182,174 @@ The following message types are supported:
   }
 }
 ```
+---
+
+#### ❌ `cancel_follow_request`
+
+**Description:** Cancel a previously sent follow request.
+
+**Payload:**
+
+```json
+{
+  "type": "cancel_follow_request",
+  "data": {
+    "recipient_Id": "string"
+  }
+}
+```
+
+---
+
+#### 💬 `private_message`
+
+**Description:** Send a private message to another user.
+
+**Payload:**
+
+```json
+{
+  "type": "private_message",
+  "data": {
+    "recipient_Id": "string",
+    "message": "string"
+  }
+}
+```
+
+---
+
+#### 🗣️ `group_message`
+
+**Description:** Send a message to a group.
+
+**Payload:**
+
+```json
+{
+  "type": "group_message",
+  "data": {
+    "group_id": "string",
+    "message": "string"
+  }
+}
+```
+
+---
+
+#### 📖 `read_notification`
+
+**Description:** Mark a notification as read.
+
+**Payload:**
+
+```json
+{
+  "type": "read_notification",
+  "data": {
+    "notification_id": "string"
+  }
+}
+```
+
+---
+
+#### 👀 `read_message`
+
+**Description:** Mark a private message thread with a sender as read.
+
+**Payload:**
+
+```json
+{
+  "type": "read_message",
+  "data": {
+    "sender_id": "string"
+  }
+}
+```
+
+---
+
+#### 🗙 `cancel_group_invitation`
+
+**Description:** Cancel a group invitation previously sent to a user.
+
+**Payload:**
+
+```json
+{
+  "type": "cancel_group_invitation",
+  "data": {
+    "group_id": "string",
+    "recipient_Id": "string"
+  }
+}
+```
+
+---
+
+#### 🚫 `cancel_group_join_request`
+
+**Description:** Cancel a previously sent group join request.
+
+**Payload:**
+
+```json
+{
+  "type": "cancel_group_join_request",
+  "data": {
+    "group_id": "string"
+  }
+}
+```
+
+---
+
+### 📢 Server-Sent Notification Messages
+
+#### 🧩 `notification` (Action-Based)
+
+**Description:** Sent when a user-triggered action (like follow, join group, etc.) occurs that involves the recipient.
+
+**Example Payload:**
+
+```json
+{
+  "type": "notification",
+  "case": "action_based",
+  "action_type": "follow_request",
+  "data": {
+    // context-specific payload
+  }
+}
+```
+
+---
+
+#### ℹ️ `notification` (Info-Based)
+
+**Description:** Sent to inform a user of general updates, system messages, or statuses.
+
+**Example Payload:**
+
+```json
+{
+  "type": "notification",
+  "case": "info_based",
+  "data": {
+    "info": {
+      // details about the info
+    }
+  }
+}
+```
 
 ---
 
 ### ❗ Error Response
 
-If any message is invalid or fails to process, the server replies with an error message:
+If a client message is invalid or processing fails, the server responds with:
 
 ```json
 {
