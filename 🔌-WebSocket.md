@@ -379,6 +379,62 @@ If the message is malformed or validation fails, the server responds with:
 * The `recipient_Id` is required in the request.
 * The `is_read` field indicates whether the message has been read by the recipient.
 
+---
+### 🗨️ Load Group Messages
+
+**Client Message**
+
+**Type:** `load_group_messages`  
+**Description:**  
+Requests the chat history for a specific group by providing its `group_id`.
+
+---
+
+**Payload:**
+```json
+{
+  "type": "load_group_messages",
+  "data": {
+    "group_id": "string"
+  }
+}
+````
+
+---
+
+**Server Response**
+
+**Success:**
+Returns an array of chat messages sent in the specified group.
+
+```json
+{
+  "type": "load_group_messages",
+  "messages": [
+    {
+      "id": "afa06f3d-e697-4d68-866b-cca3a6cd8d95",
+      "group_id": "f146a57f-e3eb-435b-96a4-6dcc760b51d5",
+      "sender_id": "b5b099be-bc7c-4203-9c3b-6a7caf6c2d41",
+      "content": "Niaje",
+      "created_at": "2025-06-19T17:57:00Z"
+    }
+  ]
+}
+```
+
+---
+
+**Error:**
+If the request fails validation or an internal error occurs, the server returns:
+
+```json
+{
+  "type": "error",
+  "message": "Descriptive error message"
+}
+```
+
+---
 
 ---
 
@@ -433,3 +489,4 @@ If a client message is invalid or processing fails, the server responds with:
   "message": "Descriptive error message"
 }
 ```
+---
