@@ -303,6 +303,82 @@ The following message types are supported:
   }
 }
 ```
+---
+### 💌 Load Private Messages
+
+**Client Message**
+
+**Type:** `load_private_messages`  
+**Description:**  
+Requests the full history of private messages between the logged-in user and a specified recipient.
+
+**Payload:**
+```json
+{
+  "type": "load_private_messages",
+  "data": {
+    "recipient_Id": "string"
+  }
+}
+````
+
+---
+
+**Server Response**
+
+**Success:**
+Returns an array of message objects between the current user and the specified recipient.
+
+```json
+{
+  "type": "load_private_messages",
+  "messages": [
+    {
+      "id": "9ceebb81-d090-4080-acd3-674d4587c6cd",
+      "sender_id": "b5b099be-bc7c-4203-9c3b-6a7caf6c2d41",
+      "receiver_id": "d12292f0-1e82-42a4-9440-a52dec5d248b",
+      "content": "Hello",
+      "is_read": true,
+      "created_at": "2025-06-15T21:19:05Z"
+    },
+    {
+      "id": "d9e5e129-c92c-4f23-b7fb-b5f82053caea",
+      "sender_id": "b5b099be-bc7c-4203-9c3b-6a7caf6c2d41",
+      "receiver_id": "d12292f0-1e82-42a4-9440-a52dec5d248b",
+      "content": "Niaje msee",
+      "is_read": true,
+      "created_at": "2025-06-15T22:23:28Z"
+    },
+    {
+      "id": "18d86f71-9b2a-48f3-9f52-7cb7aa64fbfd",
+      "sender_id": "b5b099be-bc7c-4203-9c3b-6a7caf6c2d41",
+      "receiver_id": "d12292f0-1e82-42a4-9440-a52dec5d248b",
+      "content": "rada",
+      "is_read": true,
+      "created_at": "2025-06-15T22:23:37Z"
+    }
+  ]
+}
+```
+
+---
+
+**Error:**
+
+If the message is malformed or validation fails, the server responds with:
+
+```json
+{
+  "type": "error",
+  "message": `descriptive error message`
+}
+```
+
+**Notes:**
+
+* The `recipient_Id` is required in the request.
+* The `is_read` field indicates whether the message has been read by the recipient.
+
 
 ---
 
@@ -356,7 +432,4 @@ If a client message is invalid or processing fails, the server responds with:
   "type": "error",
   "message": "Descriptive error message"
 }
-```
-
-```
 ```
