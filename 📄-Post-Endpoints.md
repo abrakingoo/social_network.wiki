@@ -10,23 +10,51 @@
 Requires login and CSRF protection (`session_id` + `X-CSRF-Token`)
 
 **Description:**  
-Creates a new post with optional media attachments. Multiple media files can be attached.
+Creates a new post with optional media attachments and visibility control. Multiple media files can be attached. Posts can be public, visible to followers, or restricted to specific users.
+
+---
 
 **Request Parameters (FormData):**
 
-| Parameter | Type     | Required | Description                       |
-|-----------|----------|----------|-----------------------------------|
-| content   | string   | Yes      | Description text of the post      |
-| media     | file[]   | Optional | One or more images/GIFs/videos    |
+| Parameter   | Type     | Required    | Description                                                                 |
+|-------------|----------|-------------|-----------------------------------------------------------------------------|
+| content     | string   | Yes         | Description text of the post                                                |
+| media       | file[]   | Optional    | One or more images/GIFs/videos                                              |
+| privacy     | string   | Optional    | Visibility level: `public` (default), `almost_private`, or `private`        |
+| visible_to  | string   | Conditional | JSON-encoded array of user UUIDs (only used when `privacy` = `private`)     |
+
+---
+
+**Allowed `privacy` values:**
+
+- `public` — post visible to all users
+- `almost_private` — visible only to accepted followers
+- `private` — visible only to users specified in `visible_to`
+
+---
+
+**Example for `visible_to` in Postman:**
+
+| Key         | Value                                |
+|-------------|--------------------------------------|
+| visible_to  | `["uuid1", "uuid2", "uuid3"]`        |
+
+> The `visible_to` field must be a **JSON-encoded array of strings**, not plain text.
+
+---
 
 **Allowed Media MIME Types:**
+
 - `image/jpeg`
 - `image/png`
 - `image/gif`
 - `video/mp4`
 - `video/quicktime`
 
+---
+
 **Response – Success:**
+
 ```json
 {
   "message": "Post added successfully"
@@ -39,8 +67,8 @@ Creates a new post with optional media attachments. Multiple media files can be 
   "error": "Descriptive error message"
 }
 ```
-
 ---
+
 
 ### 📥 Get Posts
 
